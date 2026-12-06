@@ -1,0 +1,33 @@
+.contact-link,.studio-directions,footer a {text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.contact-link {font-size:14px;min-height:40px;display:inline-flex;align-items:center;text-decoration-color:transparent}
+.contact-link:hover,.contact-link[aria-current=page]{text-decoration-color:currentColor}
+.studio-directions{display:inline-block;margin-top:18px;padding:8px 0}
+body[data-room=contacts]{--paper:#c6d6c5;background:var(--paper)}
+.reception{max-width:1390px;margin:0 auto;padding:clamp(35px,5.5vw,86px) var(--space) clamp(27px,4vw,70px);display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(35px,5vw,95px);align-items:center}
+.reception h2{margin:0 0 24px;font:italic 400 clamp(61px,7vw,112px)/.89 Editorial,Georgia,serif;letter-spacing:-.07em}
+.reception address{font-size:clamp(21px,2.1vw,36px);line-height:1.13;font-style:normal;letter-spacing:-.05em;max-width:21em}
+.contact-floor,.consult-invite p,.route-copy p{font-size:16px;line-height:1.5}
+.contact-floor{margin:9px 0 24px}
+.reception-lines{margin:0 0 26px}.reception-lines div{display:grid;grid-template-columns:minmax(88px,.54fr) 1.46fr;gap:12px;border-top:1px solid #263d3547;padding:9px 0}.reception-lines div:last-child{border-bottom:1px solid #263d3547}
+.reception-lines dt{font-size:14px;align-self:center;color:#384a3e}.reception-lines dd{font-size:16px;margin:0;overflow-wrap:anywhere}
+.reception h3{margin:0;line-height:1.12;letter-spacing:-.045em;font-size:clamp(24px,2.15vw,36px);font-weight:500}
+.consult-invite p{max-width:40ch;margin:9px 0 15px}.reception-note{margin-top:22px;font-size:13px;color:#425147;line-height:1.4;max-width:46ch}
+.map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.route-switch{border:1px solid #3c4b445e;display:flex;flex-shrink:0;border-radius:26px;padding:3px}
+.route-switch button{font-size:14px;line-height:1.15;padding:9px 13px;border-radius:22px;min-height:37px}
+.route-switch button[aria-pressed=true]{color:#fffaf0;background:var(--ink)}.route-switch button:not([aria-pressed=true]):hover{background:#ffffff4d}
+.route-print{margin:0;padding:7px 7px 0;background:#faf7e9;box-shadow:0 12px 25px -14px #2c343690,0 1px 2px #48443266;transform:rotate(-1.3deg);transform-origin:center}
+.route-print svg{display:block;width:100%;height:auto}.route-print figcaption{display:flex;justify-content:space-between;padding:8px 7px 9px;font:13px/1.35 ui-monospace,Menlo,monospace}
+.map-line{display:none;fill:none;stroke:#bf3c2a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:draw-walk .75s ease-out both}
+.route-print[data-route=walk] .walk-line,.route-print[data-route=taxi] .taxi-line{display:block}
+.map-caption{fill:#373552;font:600 19px Body,Arial,sans-serif;paint-order:stroke;stroke:#f3f0e2;stroke-width:4px;stroke-linejoin:round}
+.taxi-mark,.station-mark{transition:opacity .25s}.route-print[data-route=walk] .taxi-mark,.route-print[data-route=taxi] .station-mark{opacity:.35}
+@keyframes draw-walk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.route-copy{padding:21px 2px 0;max-width:52ch}.route-copy h4{font-size:17px;margin:0 0 4px;letter-spacing:-.025em}
+.consult-options{display:grid;border-top:1px solid #cac5be}.consult-option{text-align:left;padding:13px 3px;border-bottom:1px solid #cac5be;font-size:17px;min-height:49px}.consult-option:hover,.consult-option:focus-visible{background:#e8eddd}.consult-hint{margin-top:16px;color:#665d61;font-size:14px}
+.consult-detail{margin:8px 0}.consult-price{font-size:21px;letter-spacing:-.04em}.consult-prep{margin-top:16px;padding:14px 0;border-block:1px solid #c8c0b9}.consult-prep h3{font-size:15px;margin-bottom:4px}.consult-prep p{font-size:15px}
+@media(max-width:850px){.reception{grid-template-columns:1fr 1.1fr;gap:28px}.map-heading{display:block}.route-switch{width:max-content;margin-top:10px}.reception-lines div{grid-template-columns:90px 1fr}.reception h2{font-size:clamp(57px,8vw,75px)}}
+@media(max-width:710px){.reception{grid-template-columns:1fr;gap:29px;padding-block:30px}.reception-info,.directions{min-width:0}.map-heading{display:flex}.route-switch{margin:0}.contact-floor{margin-bottom:17px}.reception-lines{margin-bottom:19px}.reception-note{margin-top:14px}.route-copy{padding-top:16px}.directions{padding-bottom:10px}.contact-link{font-size:13px}footer{flex-wrap:wrap;justify-content:space-between;row-gap:2px}}
+@media(max-width:420px){header{padding-inline:13px;gap:7px}.account{gap:11px}.contact-link{font-size:12px}.route-switch button{padding-inline:10px}.reception h2{margin-bottom:17px}.map-heading h3{font-size:25px}footer{column-gap:7px}footer a{font-size:11px}}
+@media(max-width:390px){.dock a{padding-inline:5px}}
+@media(max-width:335px){.dock a{padding-inline:3px}}

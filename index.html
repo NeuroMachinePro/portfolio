@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио — концепты сайтов</title>
+<meta name="description" content="Два интерактивных концепта сайтов: студия красоты LACQ и автосервис «Моторное бюро».">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Портфолио — концепты сайтов">
+<meta property="og:description" content="Студия красоты LACQ и автосервис «Моторное бюро»: интерактивные концепты с анимацией, 3D и онлайн-записью.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318171c'/%3E%3Cpath d='M18 46V18h12a9 9 0 0 1 0 18h-6v10z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --ink: #18171c;
+    --muted: #6b6870;
+    --line: #d9d4c9;
+    --card: #fffdf8;
+    --accent: #c8402a;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+  header { padding: clamp(56px, 11vw, 120px) 0 clamp(36px, 6vw, 64px); }
+  .kicker {
+    margin: 0 0 18px;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(44px, 9vw, 104px); line-height: .95; letter-spacing: -.035em; font-weight: 700;
+  }
+  h1 span { color: var(--accent); }
+  .lead { margin: 24px 0 0; max-width: 34em; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
+
+  .works { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 5vw, 48px); }
+  .work {
+    display: block; color: inherit; text-decoration: none;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  }
+  .work:hover { transform: translateY(-4px); box-shadow: 0 22px 50px -28px rgba(24,23,28,.45); }
+  .work:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .shot { aspect-ratio: 2.45 / 1; overflow: hidden; background: #ddd; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .work:hover .shot img { transform: scale(1.025); }
+  .body {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: start;
+    padding: clamp(20px, 3.5vw, 32px);
+  }
+  .num { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 9px; }
+  h2 { margin: 0; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -.02em; }
+  .what { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .desc { margin: 14px 0 0; max-width: 40em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+  .open {
+    align-self: center; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--paper);
+    font-size: 15px; font-weight: 600;
+  }
+  .open svg { width: 14px; height: 14px; transition: transform .3s; }
+  .work:hover .open svg { transform: translate(2px, -2px); }
+
+  footer { padding: clamp(48px, 8vw, 88px) 0 40px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 720px) {
+    .body { grid-template-columns: 1fr; }
+    .num { padding-top: 0; }
+    .open { justify-self: start; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work, .shot img, .open svg { transition: none; }
+    .work:hover, .work:hover .shot img { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Портфолио · веб-дизайн и разработка</p>
+    <h1>Концепты<br>сайтов<span>.</span></h1>
+    <p class="lead">Интерактивные сайты для вымышленных компаний: с анимацией, 3D и онлайн-записью. Каждый проект открывается целиком, в нём можно всё потрогать.</p>
+  </header>
+
+  <main>
+    <ul class="works">
+      <li>
+        <a class="work" href="lacq-studio/">
+          <div class="shot"><img src="lacq-studio/assets/chrome.webp" alt="Главный экран сайта LACQ: портрет с чёрным каре и зеркальными ногтями на киноварном фоне" width="1962" height="801"></div>
+          <div class="body">
+            <span class="num">01</span>
+            <div>
+              <h2>LACQ</h2>
+              <p class="what">Студия красоты · Москва</p>
+              <p class="desc">Лукбук из перелистываемых карточек, палитра покрытий с живым рендерингом лака, фотолаб «двойная экспозиция» с выгрузкой постера, карта процедур, онлайн-консультация и запись на услугу.</p>
+              <ul class="tags"><li>Canvas</li><li>Жесты и анимация</li><li>View Transitions</li><li>Онлайн-запись</li></ul>
+            </div>
+            <span class="open">Открыть сайт <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="work" href="motornoe-buro/">
+          <div class="shot"><img src="motornoe-buro/assets/gt3.webp" alt="Главный экран сайта «Моторное бюро»: серебристый спорткар под световой аркой диагностического бокса" width="1961" height="802" loading="lazy"></div>
+          <div class="body">
+            <span class="num">02</span>
+            <div>
+              <h2>Моторное бюро</h2>
+              <p class="what">Независимый автосервис · Москва</p>
+              <p class="desc">Рентген-сканер автомобиля на главном экране, 3D-модель тормозного механизма с разносом деталей, каталог работ, подбор услуги по симптомам, пример сервисного отчёта и запись на сервис.</p>
+              <ul class="tags"><li>three.js / WebGL</li><li>3D-модель</li><li>Интерактивный сканер</li><li>Онлайн-запись</li></ul>
+            </div>
+            <span class="open">Открыть сайт <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer>
+    Компании, адреса и контакты на сайтах вымышлены. Запись на услуги демонстрационная: данные сохраняются только в браузере посетителя и никуда не отправляются.
+  </footer>
+</div>
+</body>
+</html>

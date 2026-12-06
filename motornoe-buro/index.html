@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060c12"><meta name="description" content="Моторное бюро — портфолио-концепт независимого автосервиса. Выберите услугу, изучите состав работ и запишитесь на удобное время.">
+<title>Моторное бюро — независимый автосервис</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="preload" as="image" href="assets/gt3.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css">
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 56 34"><path fill="currentColor" d="M0 29 14 5h9L9 29zm14 0L28 5h9L23 29zm14 0L42 5h9L37 29z"/><path fill="currentColor" d="m43 29 6-10 6 10z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="1"/><path d="M7.5 3v5m9-5v5M4 10h16m-12 5h3"/></g></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 6v6l4 2"/></g></symbol>
+</defs></svg>
+
+<header><div class="topbar"><a class="brand" href="#top" aria-label="Моторное бюро, главная"><svg><use href="#mark"/></svg><span>Моторное бюро</span></a>
+<nav id="page-nav" aria-label="Навигация"><a href="#lab">3D-лаборатория</a><a href="#services">Услуги</a><a href="#bureau">Мастерская</a><a href="#questions">Перед визитом</a></nav>
+<button class="nav-book" data-book><svg><use href="#calendar"/></svg>Записаться</button><button class="nav-toggle" aria-label="Открыть меню" aria-controls="page-nav" aria-expanded="false"><i></i><i></i></button></div></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="vehicle" id="vehicle">
+  <img class="exterior" src="assets/gt3.webp" alt="Серебристый Porsche 911 GT3 RS под световой аркой диагностического бокса">
+  <img class="xray" src="assets/gt3-scan.webp" alt="">
+  <div class="laser" aria-hidden="true"><div class="handle"><i></i><i></i><i></i></div></div>
+  <input id="scan-input" type="range" min="0" max="100" value="76" step="1" aria-label="Граница между кузовом и рентгеном" aria-describedby="scan-help"><a class="node-link" href="#lab" aria-label="Исследовать тормозной узел в 3D"><i></i><span>Тормозной узел <b>3D</b></span></a>
+</div>
+
+<div class="hero-text"><div class="eyebrow"><span class="pulse-icon"></span>Москва / Независимый автосервис</div>
+<h1 id="hero-title"><span>Моторное</span><span>бюро<b>.</b></span></h1>
+<p>Видим автомобиль изнутри.<br>Диагностика, обслуживание и точный ремонт.</p>
+<div class="hero-actions"><button class="cta" data-book><svg><use href="#calendar"/></svg>Записаться на сервис</button><a class="lab-jump" href="#lab"><span class="cube-icon" aria-hidden="true">⬡</span>Исследовать в 3D</a></div>
+</div>
+<div class="model-tag"><span class="cross">⌖</span>PORSCHE 911 GT3 RS <span>/</span> 992</div>
+<div class="hero-floor"><span class="floor-meta">Бокс осмотра <i></i> Рентген <output id="scan-level">24%</output></span><div class="scan-tools"><span id="scan-help">Двигайте сканер</span><div class="modes" aria-label="Режим осмотра"><button id="mode-photo" aria-pressed="false">Кузов</button><button id="mode-scan" aria-pressed="true"><span class="scope"></span>Рентген</button></div></div></div>
+</section>
+<div class="ticker" aria-label="Направления работ"><div class="ticker-track" aria-hidden="true"></div></div>
+
+<section class="lab section" id="lab" aria-labelledby="lab-title">
+  <div class="lab-heading"><div><div class="eyebrow"><span class="pulse-icon"></span>Интерактивная 3D-лаборатория</div><h2 id="lab-title">Анатомия <em>торможения.</em></h2></div><p>Поверните узел, раздвиньте детали и выберите одну из них для осмотра.</p></div>
+  <div class="lab-console"><div class="model-room">
+    <div class="room-label"><i></i> Тормозной механизм</div>
+    <div id="model-view" tabindex="0" role="group" aria-label="Трёхмерная модель тормозов. Вращайте перетаскиванием или клавишами со стрелками.">
+      <img class="model-poster" src="assets/brakes.jpg" alt="Тормозной диск и суппорт">
+    </div>
+    <div class="viewport-controls"><button id="rotate" aria-pressed="false" title="Автовращение">Автовращение</button><button id="reset-view" title="Вернуть исходный ракурс">Сброс вида</button></div>
+  </div><aside class="inspector"><div class="eyebrow">Инспектор деталей</div>
+    <div class="part-buttons" aria-label="Выбор детали"><button data-part="disc" aria-pressed="true">Диск</button><button data-part="caliper" aria-pressed="false">Суппорт</button><button data-part="pads" aria-pressed="false">Колодки</button><button data-part="hub" aria-pressed="false">Ступица</button></div>
+    <div class="part-description" aria-live="polite"><h3 id="part-title">Тормозной диск</h3><p id="part-description">Колодки зажимают рабочие поверхности диска. Каналы между ними помогают отводить тепло.</p></div>
+    <div class="explosion"><label for="explode">Разнос деталей <output id="explode-value">42%</output></label><input id="explode" type="range" min="0" max="100" value="42"><div><span>В сборе</span><span>В разборе</span></div></div>
+    <button class="cta" id="brake-visit"><svg><use href="#calendar"/></svg>Записаться на осмотр</button>
+  </aside></div>
+</section>
+<section class="catalog section" id="services"><div class="section-top"><div><div class="eyebrow"><span class="pulse-icon"></span>Каталог работ</div><h2>Сервисное меню<span>.</span></h2></div><div class="filters" aria-label="Фильтр услуг"><button aria-pressed="true" data-filter="Все">Все</button><button aria-pressed="false" data-filter="Диагностика">Диагностика</button><button aria-pressed="false" data-filter="Обслуживание">Обслуживание</button><button aria-pressed="false" data-filter="Ремонт">Ремонт</button></div></div>
+<div class="symptom-entry"><p>Сложно выбрать услугу?</p><button id="open-symptoms">Подобрать по признаку <span>+</span></button></div><div class="workbench"><div id="service-list" aria-label="Выберите услугу"></div><article class="service-screen" id="service-screen" aria-label="Выбранная услуга">
+<div class="specimen"><div class="spec-bg"></div><img id="part-image" src="assets/diagnostic.jpg" alt=""><span class="part-code"></span><span class="frame-mark top"></span><span class="frame-mark bottom"></span></div>
+<div class="service-data" aria-live="polite"><div class="service-group"></div><h3 id="service-name"></h3><ul id="service-jobs"></ul><div class="service-actions"><div><strong id="service-price"></strong><small id="service-duration"></small></div><button class="cta" id="book-selected">Записаться</button></div></div></article></div></section>
+<section class="atelier section" id="bureau"><div class="section-top"><div><div class="eyebrow"><span class="pulse-icon"></span>Мастерская</div><h2>Внутри бюро<span>.</span></h2></div></div>
+<div class="atelier-body"><div class="work-photo"><img loading="lazy" src="assets/atelier.webp" alt="Мастер осматривает двигатель в ремонтном боксе"></div><div class="stages"><details open><summary><span>01</span> Осмотр</summary><p>Разбираемся, что изменилось в поведении автомобиля. Проверяем узел и показываем, откуда появилась проблема.</p></details><details><summary><span>02</span> Согласование</summary><p>Составляем смету: работы, детали и срок. Перед началом ремонта согласуем с вами каждую позицию.</p></details><details><summary><span>03</span> Выдача</summary><p>Проверяем результат, показываем заменённые детали и фиксируем рекомендации к следующему визиту.</p><button class="report-open">Пример сервисного отчёта</button></details></div></div></section>
+
+<section class="prep section" id="questions"><div class="prep-intro"><div class="eyebrow"><span class="pulse-icon"></span>Клиентам</div><h2>Перед <em>визитом.</em></h2><p>Что подготовить к приёмке и какие документы остаются у вас после работ.</p></div>
+<div class="faq-list">
+<details open><summary>Что взять с собой?</summary><p>Ключ от автомобиля и свидетельство о регистрации. Если история обслуживания под рукой, возьмите предыдущие заказ-наряды. Для работ с колёсами пригодится ключ от секреток.</p></details>
+<details><summary>Как узнать полную стоимость?</summary><p>В каталоге указана начальная стоимость работ. После осмотра мастер составляет смету, отдельно указывает детали и расходники и согласует итог с вами.</p></details>
+<details><summary>Можно приехать со своими деталями?</summary><p>При приёмке сообщите мастеру артикулы и производителя. Перед установкой он проверит совместимость с вашим автомобилем и зафиксирует в заказ-наряде, какие детали предоставили вы.</p></details>
+<details><summary>Что входит в отчёт после ремонта?</summary><p>Перечень выполненных работ, установленные детали, результаты контрольной проверки и рекомендации к следующему визиту.</p><button class="report-open">Посмотреть пример отчёта</button></details>
+<details><summary>Где посмотреть или отменить запись?</summary><p>Откройте «Мои записи» на том устройстве, с которого оформляли демонстрационный визит. После отмены выбранное время снова станет доступно.</p><button id="faq-bookings">Мои записи</button></details>
+</div></section>
+<section class="visit section" id="visit"><div><div class="eyebrow"><span class="pulse-icon"></span>Ежедневно · 09:00 — 20:00</div><h2>Заезжайте<br>в бюро<span>.</span></h2></div><button class="cta dark" data-book><svg><use href="#calendar"/></svg>Выбрать время</button></section>
+</main><footer><a class="brand" href="#top"><svg><use href="#mark"/></svg><span>Моторное бюро</span></a><span>Портфолио-концепт · Москва</span><button id="my-bookings">Мои записи</button></footer>
+<dialog id="booking" aria-labelledby="booking-title"><div class="dialog-body"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow"><span class="pulse-icon"></span>Моторное бюро</div><h2 id="booking-title">Запись на сервис</h2><div id="booking-content"></div></div></dialog>
+
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-body"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow"><span class="pulse-icon"></span>Приёмка</div><h2 id="guide-title">Что беспокоит?</h2><p>Выберите наблюдение, чтобы подобрать первичный осмотр.</p><div id="symptoms"></div><div id="guide-result" aria-live="polite"></div></div></dialog>
+<dialog id="report" aria-labelledby="report-title"><div class="dialog-body"><button class="close" aria-label="Закрыть">×</button><div class="eyebrow"><span class="pulse-icon"></span>Демонстрационный заказ-наряд</div><h2 id="report-title">Сервисный отчёт</h2><p class="report-meta">Volkswagen Golf VII · 82 400 км</p><dl class="report-lines"><dt>Обращение</dt><dd>Вибрация при торможении.</dd><dt>Осмотр</dt><dd>Замерили биение передних дисков, проверили направляющие суппортов и состояние колодок.</dd><dt>Выполнено</dt><dd>Согласовали и заменили передние диски и колодки комплектом. Очистили привалочные поверхности ступиц.</dd><dt>Контроль</dt><dd>Повторный замер биения и контрольный проезд. Вибрация при торможении отсутствует.</dd></dl></div></dialog>
+<script src="app.js" defer></script><script src="experience.js" defer></script></body></html>

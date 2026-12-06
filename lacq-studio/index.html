@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c4c6ff">
+<title>LACQ — студия красоты в Москве</title><meta name="description" content="Интерактивный лукбук образов LACQ, палитра маникюра и демонстрационная запись на услуги студии красоты.">
+<link rel="icon" href="assets/icon.svg"><link rel="preload" as="image" href="assets/chrome.webp"><link rel="preload" as="font" type="font/ttf" crossorigin href="assets/editorial.ttf"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reception.css"></head>
+<body data-room="looks"><a class="skip" href="#services">Перейти к услугам</a>
+<header><a class="home" href="#looks" aria-label="LACQ, лукбук">Lacq.</a><span class="byline">Ателье красоты <i></i> Москва</span><div class="account"><a class="contact-link" href="#contacts">Контакты</a><button class="visit-list visits-link">Мои записи</button><button class="book-start action">Записаться</button></div></header>
+<main id="stage">
+<section class="panel board" id="looks" aria-labelledby="book-heading"><div class="board-meta"><span>Коллекция студии</span><span id="counter">Образ 01 / 03</span></div>
+<h1 class="backtype" id="book-heading">Lookbook</h1>
+<div class="deck-space" id="deck-space" aria-label="Коллекция из трёх фотокарточек"><div id="deck"></div></div>
+<div class="board-tools"><button class="round prev" id="prev" aria-label="Предыдущий образ"><i></i></button><button class="turn" id="flip">Перевернуть карточку</button><button class="round next" id="next" aria-label="Следующий образ"><i></i></button></div>
+<p class="gesture">Листайте жестом или выберите боковую карточку</p><p id="announcer" class="sr" role="status"></p></section>
+<section class="panel price-room" id="services" hidden><div class="room-top"><h2>Карта процедур</h2><p>Стоимость и время визита</p></div><div class="catalogue"><div class="catalog-visual"><img id="menu-photo" src="assets/hands.webp" alt=""><span id="menu-legend"></span></div><div class="catalog-pages"><div class="file-tabs" id="file-tabs" aria-label="Направление"></div><div id="service-menu"></div></div></div></section>
+<section id="palette" class="panel color-lab" hidden><div class="lab-art"><canvas id="samples" width="650" height="500" aria-label="Три объёмных образца выбранного покрытия"></canvas><div class="sample-caption" id="sample-caption">Вишня / Глянец</div></div>
+<div class="lab-panel"><h2>Палитра покрытий</h2><p>Примерьте оттенок и финиш. Сочетание можно сохранить в записи на маникюр.</p>
+<fieldset><legend>Оттенок <span id="tone-value"></span></legend><div class="swatches" id="swatches"></div></fieldset><fieldset><legend>Финиш</legend><div class="finishes" id="finishes"></div></fieldset><button class="pill ink" id="book-colour">Записаться с этим цветом</button></div></section>
+<section id="darkroom" class="panel darkroom" hidden aria-labelledby="darkroom-title">
+  <div class="lightbox">
+    <canvas id="optical-print" width="1000" height="760" role="img" aria-label="Оптический постер из двух портретов"></canvas>
+    <div class="contact-label"><span id="print-pair">Киноварь и хром / Сливовый шёлк</span><span>Фотолаб LACQ</span></div>
+  </div>
+  <div class="optics-panel">
+    <h2 id="darkroom-title">Двойная<br><em>экспозиция</em></h2>
+    <p>Совместите два портрета под рифлёным стеклом. Проведите по снимку, чтобы сместить границу между ними.</p>
+    <div class="negative-pair"><label>Первый кадр<select id="negative-a"></select></label><label>Второй кадр<select id="negative-b"></select></label></div>
+    <label class="glass-position" for="prism-position">Положение стекла <output id="glass-readout" for="prism-position">55%</output></label>
+    <input id="prism-position" type="range" min="0" max="100" step="1" value="55">
+    <fieldset class="glass-modes"><legend>Рельеф стекла</legend><div><button data-rib="8" aria-pressed="false">Широкий</button><button data-rib="19" aria-pressed="true">Тонкий</button></div></fieldset>
+    <button class="pill" id="print-download" disabled>Скачать постер</button><p id="print-status" class="sr" role="status"></p>
+  </div>
+</section>
+<section class="panel studio" hidden id="studio"><div class="studio-photo"><img loading="lazy" src="assets/studio.webp" alt="Интерьер студии с красным маникюрным столом, голубой стеной и хромированными креслами"></div><div class="studio-copy"><h2>В гостях у Lacq.</h2><p>Приходите с картинкой из лукбука, образцом цвета или своим референсом. Перед процедурой обсудим форму, оттенок и время, которое вы готовы тратить на уход.</p><div class="hours"><span>Москва</span><span>Ежедневно, 10:00–21:00</span></div>
+<details><summary>Как выбрать процедуру?</summary><p>В меню каждого направления перечислены состав, длительность и цена. Палитра поможет заранее выбрать сочетание для маникюра.</p></details><details><summary>Как изменить время визита?</summary><p>Откройте «Мои записи», отмените прежний визит и выберите новое время. Демонстрационные талоны хранятся в этом браузере.</p><button class="under visits-link">Мои записи</button></details><a class="studio-directions" href="#contacts">Контакты и схема проезда</a></div></section>
+<section id="contacts" class="panel reception" hidden aria-labelledby="contact-title">
+  <div class="reception-info">
+    <h2 id="contact-title">Контакты</h2>
+    <address>Москва, Шёлковый переулок, 8</address>
+    <p class="contact-floor">Первый этаж, вход со двора через синюю дверь.</p>
+    <dl class="reception-lines">
+      <div><dt>Часы работы</dt><dd>Ежедневно, 10:00–21:00 МСК</dd></div>
+      <div><dt>Ресепшен</dt><dd>+7 (000) 555-01-08</dd></div>
+      <div><dt>Почта</dt><dd>studio@lacq.example</dd></div>
+    </dl>
+    <div class="consult-invite">
+      <h3>Подобрать процедуру</h3>
+      <p>Ответьте на два вопроса. Онлайн-консультация подберёт услугу, покажет цену и подскажет, как подготовиться.</p>
+      <button type="button" class="action" id="start-consult">Начать консультацию</button>
+    </div>
+    <p class="reception-note">Портфолио-проект. Адрес, схема проезда и контакты вымышлены.</p>
+  </div>
+  <div class="directions">
+    <div class="map-heading"><h3>Как нас найти</h3>
+      <div class="route-switch" role="group" aria-label="Способ проезда">
+        <button type="button" data-way="walk" aria-pressed="true">От метро</button>
+        <button type="button" data-way="taxi" aria-pressed="false">На такси</button>
+      </div>
+    </div>
+    <figure class="route-print" data-route="walk">
+      <svg viewBox="0 0 620 368" role="img" aria-labelledby="route-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="route-title">Схема пешего пути от станции «Шёлковая» до входа в LACQ</title>
+        <defs>
+          <pattern id="park-ink" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0v8" stroke="#718884" stroke-width="2"/></pattern>
+          <linearGradient id="map-fold"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".332" stop-color="#26213e" stop-opacity=".075"/><stop offset=".335" stop-color="#fff" stop-opacity=".24"/><stop offset=".665" stop-color="#fff" stop-opacity=".04"/><stop offset=".668" stop-color="#26213e" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+        </defs>
+        <path fill="#f3f0e2" d="M0 0h620v368H0z"/>
+        <g fill="#dddeca" stroke="#b3b7a4" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M-12 -10h119l38 98-68 30-89 16zM128 -8h119l23 72-107 22zM267 -5h102l9 54-91 14zM391 -8h188l-26 40-158 16z"/>
+          <path d="M-10 153l88-17 55 95-84 30-59 8zM97 130l56-27 56 105-59 19zM174 98l100-21 25 86-73 38zM293 75l86-15 10 69-69 27z"/>
+          <path d="M-12 291l68-10 38 94H-12zM75 277l68-24 44 120H115zM162 249l82-28 48 148h-85zM260 216l49-26 29 75-58 17zM291 300l54-18 37 96h-66z"/>
+          <path d="M332 182l118-44 24 92-118 32zM365 281l115-30 41 125H405zM479 131l125-29 31 108-137 19zM500 248l126-20v147h-84z"/>
+        </g>
+        <g fill="#cad6be"><path d="M395 59l151-15-30 59-111 34zM-12 154l81-16 46 73-36 17-92-59z"/></g>
+        <path d="M395 59l151-15-30 59-111 34z" fill="url(#park-ink)" opacity=".55"/>
+        <g fill="none" stroke="#a9a798" stroke-width="1">
+          <path d="M22 38l54 5 9 44-68 20zM179 11l51 3 12 38-42 9zM317 85l44-9 4 25-32 10zM175 149l-21 10-19-33 20-10zM373 190l54-19 9 31-53 20zM552 139l35-8 9 45-37 8zM213 277l18 57-20 7-22-58zM444 280l17 48-31 13-21-46z"/>
+        </g>
+        <path d="M-10 285Q136 262 248 208T449 128Q512 106 631 88" fill="none" stroke="#fffdf3" stroke-width="23"/>
+        <g font-family="Body,Arial,sans-serif" fill="#50515a" font-size="16"><text x="129" y="226" transform="rotate(-20 129 226)">Шёлковый пер.</text><text x="32" y="62" transform="rotate(-5 32 62)">сквер</text></g>
+        <path class="map-line walk-line" pathLength="1" d="M73 292L63 273Q154 252 245 210T391 150L411 143 426 166 447 157"/>
+        <path class="map-line taxi-line" pathLength="1" d="M557 105Q523 111 483 120L459 128 465 149 447 157"/>
+        <g class="station-mark"><circle cx="73" cy="292" r="13" fill="#37355e"/><text x="73" y="297" fill="#fffdf2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14">М</text><text x="28" y="328" class="map-caption">Шёлковая</text></g>
+        <g class="taxi-mark"><circle cx="557" cy="105" r="8" fill="#c24734"/><text x="495" y="79" class="map-caption">Высадка</text></g>
+        <path fill="#39395e" d="M439 141l26-8 11 32-27 9z"/><circle cx="447" cy="157" r="6" fill="#fbf8e9" stroke="#bb392b" stroke-width="3"/>
+        <path d="M447 145v-48" stroke="#37355e" stroke-width="2"/>
+        <rect x="408" y="58" width="77" height="42" rx="3" fill="#37355e"/><text x="446" y="88" text-anchor="middle" fill="#fff8df" font-family="Editorial,Georgia,serif" font-style="italic" font-size="31">Lacq.</text>
+        <path d="M0 0h620v368H0z" fill="url(#map-fold)" pointer-events="none"/>
+      </svg>
+      <figcaption><span>Шёлковый переулок</span><span>д. 8</span></figcaption>
+    </figure>
+    <div class="route-copy" aria-live="polite" aria-atomic="true">
+      <h4 id="route-duration">Пешком · 5 минут</h4>
+      <p id="route-steps">От станции «Шёлковая» идите по переулку до дома 8. Сверните в арку и пройдите во двор. Синяя дверь будет справа.</p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="dock" aria-label="Разделы ателье"><a href="#looks"><i class="cards-icon" aria-hidden="true"></i>Образы</a><a href="#services"><i class="list-icon" aria-hidden="true"></i>Процедуры</a><a href="#palette"><i class="dot-icon" aria-hidden="true"></i>Палитра</a><a href="#darkroom"><i class="glass-icon" aria-hidden="true"></i>Фотолаб</a><a href="#studio"><i class="door-icon" aria-hidden="true"></i>Студия</a></nav>
+<footer><span>LACQ · Портфолио-концепт</span><a href="#contacts">Как нас найти</a><span>Ежедневно, 10:00–21:00</span></footer>
+<dialog id="viewer" aria-labelledby="zoom-title"><div class="viewer-toolbar"><h2 id="zoom-title"></h2><button id="leave-zoom" aria-label="Закрыть просмотр">×</button></div><div class="viewport" id="viewport"><img id="zoom-photo" alt=""></div><div class="zoom-tools"><label for="zoom-level">Масштаб</label><input id="zoom-level" type="range" min="100" max="250" value="140"><output id="zoom-read">140%</output></div></dialog>
+<dialog id="sheet" aria-labelledby="dialog-title"><div class="sheet-inner"><button class="close" aria-label="Закрыть окно">×</button><div class="sheet-brand">Lacq.</div><div id="flow"></div></div></dialog>
+<script src="app.js" defer></script><script src="colour.js" defer></script><script src="desk.js" defer></script><script src="darkroom.js" defer></script><script src="reception.js" defer></script></body></html>
