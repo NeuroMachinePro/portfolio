@@ -1,0 +1,74 @@
+/* Онлайн-диагностика: симптом → узлы на схеме, причины, цена и совет. */
+(() => {
+  const { $, $$ } = window.STR;
+  const data = window.STROCHKA;
+  const wrap = $('#symptoms'), out = $('#diag-result'), scheme = $('#scheme'), box = $('#scheme-box');
+  if (!wrap || !data) return;
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rub = n => n.toLocaleString('ru-RU');
+  const parts = $$('.part', scheme), spots = $$('.hs', box);
+  spots.forEach(s => { if (parseFloat(s.style.getPropertyValue('--x')) > 70) s.classList.add('r'); });
+
+  const tip = document.createElement('div');
+  tip.className = 'scheme-tip';
+  tip.setAttribute('role', 'status');
+  box.append(tip);
+  let tipTimer = 0;
+  const showTip = id => {
+    const p = data.parts[id];
+    tip.innerHTML = `<b>${esc(p.name)}.</b> ${esc(p.about)}`;
+    tip.classList.add('show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => tip.classList.remove('show'), 5200);
+  };
+
+  const buttons = data.symptoms.map(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sym';
+    b.textContent = s.label;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => select(s.id, true));
+    wrap.append(b);
+    return b;
+  });
+
+  let current = null;
+  function select(id, animate) {
+    const s = data.symptoms.find(x => x.id === id);
+    if (!s) return;
+    current = id;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', data.symptoms[i].id === id));
+    scheme.classList.add('has-on');
+    parts.forEach(p => p.classList.toggle('on', s.parts.includes(p.dataset.part)));
+    spots.forEach(h => h.classList.toggle('on', s.parts.includes(h.dataset.part)));
+    out.innerHTML = `
+      <p class="r-kicker">Диагноз по симптому</p>
+      <h3 class="r-title">${esc(s.label)}</h3>
+      <p class="r-lead">${esc(s.lead)}</p>
+      <div class="r-parts">${s.parts.map(p => `<span class="r-part">${esc(data.parts[p].name)}</span>`).join('')}</div>
+      <ul class="r-causes" aria-label="Вероятные причины">${s.causes.map(([c, p]) => `<li><div class="r-c-top"><span>${esc(c)}</span><b>${p}%</b></div><div class="bar"><i style="--w:${p}%"></i></div></li>`).join('')}</ul>
+      <div class="r-diy"><b>Проверьте сами до приезда</b>${esc(s.diy)}</div>
+      <div class="r-meta">
+        <div><small>Стоимость</small><b>${rub(s.price[0])}–${rub(s.price[1])} ₽</b></div>
+        <div><small>Время работы</small><b>${esc(s.time)}</b></div>
+        <div class="${s.onsite ? 'ok' : 'warn'}"><small>Где чиню</small><b>${s.onsite ? 'У вас дома' : 'Иногда в мастерской'}</b></div>
+      </div>
+      <p class="r-fix"><b>Что сделаю:</b> ${esc(s.fix)}</p>
+      <button class="btn btn-primary r-cta" type="button" data-order data-problem="${esc(s.label)}">Вызвать мастера с этой проблемой</button>`;
+    if (animate) { out.classList.remove('swap'); void out.offsetWidth; out.classList.add('swap'); }
+  }
+
+  spots.forEach(h => h.addEventListener('click', () => {
+    const id = h.dataset.part;
+    showTip(id);
+    const cur = data.symptoms.find(x => x.id === current);
+    if (!cur || !cur.parts.includes(id)) {
+      const s = data.symptoms.find(x => x.parts.includes(id));
+      if (s) select(s.id, true);
+    }
+  }));
+
+  select(data.symptoms[0].id, false);
+})();
