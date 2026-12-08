@@ -52,7 +52,7 @@
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  $$('[data-reveal], .sec .split, .cell').forEach(el => io.observe(el));
+  $$('[data-reveal], .sec .split, .cell, .tag').forEach(el => io.observe(el));
 
   /* бесконечные CSS-анимации (пятна, пульс, штрихи) стоят на паузе, пока блок за экраном */
   const pauseIO = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
@@ -367,6 +367,35 @@
       };
       if (reduce || !vel) vp.classList.remove('dragging'); else glideRaf = requestAnimationFrame(glide);
     });
+  }
+
+  /* ---------- Слово в подвале: лоскуты на булавках ----------
+     буква качается вокруг булавки в сторону, куда прошёл курсор, и затухает; пальцем — по касанию */
+  const word = $('.ftr-word');
+  if (word) {
+    const letters = $$('.pl', word);
+    const swing = (el, a) => {
+      el.getAnimations().forEach(x => x.cancel());
+      el.animate([0, 1, -0.62, 0.36, -0.2, 0.1, -0.04, 0].map(v => ({ transform: `rotate(${(v * a).toFixed(2)}deg)` })),
+        { duration: 1600, easing: 'ease-in-out' });
+    };
+    if (reduce) word.classList.add('in');
+    else {
+      letters.forEach(el => {
+        el.addEventListener('pointerenter', e => {
+          if (e.pointerType !== 'mouse') return;
+          const dx = e.movementX || 0;
+          swing(el, (dx < 0 ? -1 : 1) * clamp(8 + Math.abs(dx) * 1.4, 8, 18));
+        });
+        el.addEventListener('pointerdown', () => swing(el, 14));
+      });
+      new IntersectionObserver(([e], o) => {
+        if (!e.isIntersecting) return;
+        o.disconnect();
+        word.classList.add('in');
+        letters.forEach((el, i) => setTimeout(() => swing(el, i % 2 ? -9 : 9), 380 + i * 85));
+      }, { threshold: 0.35 }).observe(word);
+    }
   }
 
   /* ---------- Нить за курсором (физика верёвки) ---------- */
