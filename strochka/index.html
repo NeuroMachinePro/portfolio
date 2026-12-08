@@ -10,7 +10,16 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="«Строчка» — ремонт швейных машин на дому">
 <meta property="og:description" content="Приеду в день заявки, найду причину за 15 минут и починю на месте. Гарантия до 12 месяцев.">
+<meta property="og:url" content="https://neuromachinepro.github.io/portfolio/strochka/">
+<meta property="og:site_name" content="Строчка">
+<meta property="og:image" content="https://neuromachinepro.github.io/portfolio/strochka/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Первый экран сайта «Строчка»: ремонт швейных машин и оверлоков на дому">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://neuromachinepro.github.io/portfolio/strochka/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
@@ -22,7 +31,10 @@
   "@type": "LocalBusiness",
   "name": "Строчка — ремонт швейного оборудования",
   "description": "Выездной ремонт бытовых и промышленных швейных машин, оверлоков, распошивальных и вышивальных машин.",
+  "url": "https://neuromachinepro.github.io/portfolio/strochka/",
+  "image": "https://neuromachinepro.github.io/portfolio/strochka/assets/og.jpg",
   "telephone": "+7 (000) 555-02-17",
+  "address": {"@type": "PostalAddress", "addressLocality": "Москва", "addressRegion": "Москва", "addressCountry": "RU"},
   "areaServed": ["Москва", "Московская область"],
   "openingHours": "Mo-Su 08:00-22:00",
   "priceRange": "1200–7000 ₽",
@@ -77,6 +89,10 @@
       <a href="#types">Техника</a>
       <a href="#problems">Неисправности</a>
       <a href="#reviews">Отзывы</a>
+      <div class="nav-extra">
+        <a class="nav-phone" href="tel:+70005550217"><svg><use href="#i-phone"/></svg><span>+7 (000) 555-02-17<small>Ежедневно 8:00–22:00 · приеду за 40 минут</small></span></a>
+        <button class="btn btn-primary btn-lg" type="button" data-order><svg><use href="#i-needle"/></svg>Вызвать мастера</button>
+      </div>
     </nav>
     <a class="hdr-phone" href="tel:+70005550217"><svg><use href="#i-phone"/></svg><span>+7 (000) 555-02-17</span></a>
     <button class="btn btn-primary btn-sm" data-order>Вызвать мастера</button>
@@ -111,8 +127,8 @@
         <div class="hero-contacts">
           <a class="phone" href="tel:+70005550217"><span class="phone-ico"><svg><use href="#i-phone"/></svg></span><span><b>+7 (000) 555-02-17</b><small>Ежедневно 8:00–22:00</small></span></a>
           <div class="messengers">
-            <button class="msg tg" data-order aria-label="Написать в Telegram"><svg><use href="#i-tg"/></svg></button>
-            <button class="msg wa" data-order aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></button>
+            <button class="msg tg" data-order aria-label="Оставить заявку, ответим в Telegram"><svg><use href="#i-tg"/></svg></button>
+            <button class="msg wa" data-order aria-label="Оставить заявку, ответим в WhatsApp"><svg><use href="#i-wa"/></svg></button>
           </div>
         </div>
         <ul class="hero-facts">
@@ -310,7 +326,7 @@
       <ul class="type-grid" id="type-grid">
         <li class="type-card" data-cat="home" style="--c:#FF3D7F" data-tilt>
           <div class="type-ico"><svg><use href="#eq-electro"/></svg></div>
-          <h3>Электромеханические</h3><p>Бытовые машины с ручкой выбора строчки</p>
+          <h3>Электро&shy;механические</h3><p>Бытовые машины с ручкой выбора строчки</p>
           <p class="fixes">Натяжение · челнок · рейка · ТО</p>
           <div class="type-foot"><span class="price">от 1 500 ₽</span><button class="type-go" data-order data-eq="Бытовая электромеханическая" aria-label="Вызвать мастера: электромеханическая машина"><svg><use href="#i-arrow"/></svg></button></div>
         </li>
@@ -348,9 +364,9 @@
           <div class="type-ico"><svg><use href="#eq-prolock"/></svg></div>
           <h3>Промышленные оверлоки</h3><p>Высокоскоростные краеобмёточные машины</p>
           <p class="fixes">Петлители · ножи · смазка</p>
-          <div class="type-foot"><span class="price">от 3 000 ₽</span><button class="type-go" data-order data-eq="Промышленный оверлок" aria-label="Вызвать мастера: промышленный оверлок"><svg><use href="#i-arrow"/></svg></button></div>
+          <div class="type-foot"><span class="price">от 3 000 ₽</span><button class="type-go" data-order data-eq="Промышленная" aria-label="Вызвать мастера: промышленный оверлок"><svg><use href="#i-arrow"/></svg></button></div>
         </li>
-        <li class="type-card" data-cat="retro" style="--c:#1C1442" data-tilt>
+        <li class="type-card" data-cat="retro" style="--c:#1C1442; --on:#fff" data-tilt>
           <div class="type-ico"><svg><use href="#eq-retro"/></svg></div>
           <h3>Ретро и ручные</h3><p>«Чайка», «Подольск», старые Singer</p>
           <p class="fixes">Восстановление · смазка · электропривод</p>
@@ -426,26 +442,39 @@
         </div>
         <div class="rating">
           <b>4,9</b>
-          <div><span class="stars" aria-label="5 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><small>средняя оценка · 312 отзывов</small></div>
+          <div><span class="stars" role="img" aria-label="Оценка 4,9 из 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><small>средняя оценка · 312 отзывов</small></div>
         </div>
       </header>
     </div>
-    <div class="rev-viewport" id="rev-viewport" tabindex="0" aria-label="Отзывы клиентов, листаются по горизонтали">
+    <div class="rev-viewport" id="rev-viewport" tabindex="0" role="region" aria-label="Отзывы клиентов, листаются по горизонтали">
       <ul class="rev-track" id="rev-track">
-        <li class="rev" style="--r:-1.6deg;--a:#FF3D7F"><div class="rev-in"><div class="rev-top"><span class="ava">О</span><div><b>Ольга</b><small>Марьино</small></div><span class="rev-stars">★★★★★</span></div><p>Машинка пропускала стежки, думала уже покупать новую. Михаил приехал через час, за 40 минут всё отрегулировал и показал, какие иглы брать под трикотаж.</p><span class="rev-tag">Janome 7518A</span></div></li>
-        <li class="rev" style="--r:1.2deg;--a:#3B5BFF"><div class="rev-in"><div class="rev-top"><span class="ava">И</span><div><b>Ирина</b><small>Химки</small></div><span class="rev-stars">★★★★★</span></div><p>Заклинило, когда дочка шила костюм к утреннику. Приехал в тот же вечер, вытащил из челнока клубок ниток и смазал. Шьёт тише, чем новая!</p><span class="rev-tag">Brother LS-2125</span></div></li>
-        <li class="rev" style="--r:-.8deg;--a:#14C9A0"><div class="rev-in"><div class="rev-top"><span class="ava">А</span><div><b>Анна</b><small>ателье, Сокол</small></div><span class="rev-stars">★★★★★</span></div><p>Обслуживает шесть наших промышленных машин по графику. За два года цех ни разу не простаивал больше пары часов.</p><span class="rev-tag">Juki DDL-8700</span></div></li>
-        <li class="rev" style="--r:1.8deg;--a:#FF6B35"><div class="rev-in"><div class="rev-top"><span class="ava">С</span><div><b>Сергей</b><small>Люберцы</small></div><span class="rev-stars">★★★★★</span></div><p>Мамина «Чайка» 1978 года лет десять стояла без дела. Теперь шьёт как часы — жена в восторге, уже сшила шторы на дачу.</p><span class="rev-tag">«Чайка-2»</span></div></li>
-        <li class="rev" style="--r:-1.2deg;--a:#A98BFF"><div class="rev-in"><div class="rev-top"><span class="ava">Н</span><div><b>Наталья</b><small>Бутово</small></div><span class="rev-stars">★★★★★</span></div><p>Оверлок рвал нить и жевал край. Заменил нож, настроил петлители и объяснил, как заправлять, чтобы такого больше не было.</p><span class="rev-tag">Merrylock 011</span></div></li>
-        <li class="rev" style="--r:.9deg;--a:#FFC72C"><div class="rev-in"><div class="rev-top"><span class="ava">Е</span><div><b>Елена</b><small>Реутов</small></div><span class="rev-stars">★★★★★</span></div><p>На экране ошибка, в сервисе сказали везти машину к ним и ждать две недели. Здесь починили дома за полтора часа.</p><span class="rev-tag">Brother Innov-is</span></div></li>
-        <li class="rev" style="--r:-1.5deg;--a:#FF3D7F"><div class="rev-in"><div class="rev-top"><span class="ava">М</span><div><b>Марина</b><small>Котельники</small></div><span class="rev-stars">★★★★★</span></div><p>Сразу назвал цену, и она не изменилась ни на рубль. Распошивалка снова делает ровный шов на трикотаже.</p><span class="rev-tag">Janome Cover Pro</span></div></li>
-        <li class="rev" style="--r:1.4deg;--a:#3B5BFF"><div class="rev-in"><div class="rev-top"><span class="ava">Д</span><div><b>Дарья</b><small>Тушино</small></div><span class="rev-stars">★★★★★</span></div><p>Оставила заявку на сайте вечером, утром мастер уже был у меня. Гарантию дал на год, всё письменно.</p><span class="rev-tag">Singer Tradition</span></div></li>
+        <li class="rev" style="--r:-1.6deg;--a:#FF3D7F"><div class="rev-in"><div class="rev-top"><span class="ava">О</span><div><b>Ольга</b><small>Марьино</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Машинка пропускала стежки, думала уже покупать новую. Михаил приехал через час, за 40 минут всё отрегулировал и показал, какие иглы брать под трикотаж.</p><span class="rev-tag">Janome 7518A</span></div></li>
+        <li class="rev" style="--r:1.2deg;--a:#3B5BFF"><div class="rev-in"><div class="rev-top"><span class="ava">И</span><div><b>Ирина</b><small>Химки</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Заклинило, когда дочка шила костюм к утреннику. Приехал в тот же вечер, вытащил из челнока клубок ниток и смазал. Шьёт тише, чем новая!</p><span class="rev-tag">Brother LS-2125</span></div></li>
+        <li class="rev" style="--r:-.8deg;--a:#14C9A0"><div class="rev-in"><div class="rev-top"><span class="ava">А</span><div><b>Анна</b><small>ателье, Сокол</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Обслуживает шесть наших промышленных машин по графику. За два года цех ни разу не простаивал больше пары часов.</p><span class="rev-tag">Juki DDL-8700</span></div></li>
+        <li class="rev" style="--r:1.8deg;--a:#FF6B35"><div class="rev-in"><div class="rev-top"><span class="ava">С</span><div><b>Сергей</b><small>Люберцы</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Мамина «Чайка» 1978 года лет десять стояла без дела. Теперь шьёт как часы — жена в восторге, уже сшила шторы на дачу.</p><span class="rev-tag">«Чайка-2»</span></div></li>
+        <li class="rev" style="--r:-1.2deg;--a:#A98BFF"><div class="rev-in"><div class="rev-top"><span class="ava">Н</span><div><b>Наталья</b><small>Бутово</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Оверлок рвал нить и жевал край. Заменил нож, настроил петлители и объяснил, как заправлять, чтобы такого больше не было.</p><span class="rev-tag">Merrylock 011</span></div></li>
+        <li class="rev" style="--r:.9deg;--a:#FFC72C"><div class="rev-in"><div class="rev-top"><span class="ava">Е</span><div><b>Елена</b><small>Реутов</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>На экране ошибка, в сервисе сказали везти машину к ним и ждать две недели. Здесь починили дома за полтора часа.</p><span class="rev-tag">Brother Innov-is</span></div></li>
+        <li class="rev" style="--r:-1.5deg;--a:#FF3D7F"><div class="rev-in"><div class="rev-top"><span class="ava">М</span><div><b>Марина</b><small>Котельники</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Сразу назвал цену, и она не изменилась ни на рубль. Распошивалка снова делает ровный шов на трикотаже.</p><span class="rev-tag">Janome Cover Pro</span></div></li>
+        <li class="rev" style="--r:1.4deg;--a:#3B5BFF"><div class="rev-in"><div class="rev-top"><span class="ava">Д</span><div><b>Дарья</b><small>Тушино</small></div><span class="rev-stars" role="img" aria-label="5 из 5">★★★★★</span></div><p>Оставила заявку на сайте вечером, утром мастер уже был у меня. Гарантию дал на год, всё письменно.</p><span class="rev-tag">Singer Tradition</span></div></li>
       </ul>
     </div>
     <div class="wrap rev-ctrl">
       <div class="rev-progress" aria-hidden="true"><i id="rev-bar"></i></div>
       <button class="round" id="rev-prev" aria-label="Предыдущие отзывы"><svg style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
       <button class="round" id="rev-next" aria-label="Следующие отзывы"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="wrap ba-block" data-reveal>
+      <div class="ba-head">
+        <h3 class="ba-title">Строчка до и&nbsp;после мастера</h3>
+        <p>Потяните шторку: слева — с&nbsp;чем обычно звонят клиенты, справа — как машина шьёт после настройки.</p>
+      </div>
+      <div class="ba" id="ba" role="group" aria-label="Сравнение строчки до и после ремонта">
+        <div class="ba-layer ba-before"><span class="ba-tag">До</span></div>
+        <div class="ba-layer ba-after"><div class="ba-in"><span class="ba-tag">После</span></div></div>
+        <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Шторка между строчкой до и после ремонта">
+        <div class="ba-handle" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+      </div>
+      <div class="ba-notes"><p><b>До:</b> пропуски, петли, «борода» снизу, ткань стягивает</p><p><b>После:</b> ровный стежок 2,5&nbsp;мм, ткань лежит спокойно</p></div>
     </div>
   </section>
 
@@ -499,8 +528,8 @@
         <h3>Связаться</h3>
         <a class="ftr-phone" href="tel:+70005550217">+7 (000) 555-02-17</a>
         <div class="messengers">
-          <button class="msg tg" data-order aria-label="Написать в Telegram"><svg><use href="#i-tg"/></svg></button>
-          <button class="msg wa" data-order aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></button>
+          <button class="msg tg" data-order aria-label="Оставить заявку, ответим в Telegram"><svg><use href="#i-tg"/></svg></button>
+          <button class="msg wa" data-order aria-label="Оставить заявку, ответим в WhatsApp"><svg><use href="#i-wa"/></svg></button>
         </div>
       </div>
       <div>
@@ -551,7 +580,7 @@
           <label class="field"><span>Имя</span><input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
           <label class="field"><span>Телефон <em>*</em></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><small class="err">Введите номер полностью</small></label>
         </div>
-        <label class="field"><span>Адрес или район <em>*</em></span><input name="address" autocomplete="street-address" placeholder="Например: Марьино, ул. Братиславская" required><small class="err">Подскажите, куда приехать</small></label>
+        <label class="field"><span>Адрес или район <em>*</em></span><input name="address" autocomplete="street-address" placeholder="Например: Марьино" required><small class="err">Подскажите, куда приехать</small></label>
         <div class="when" role="radiogroup" aria-label="Когда удобно">
           <label><input type="radio" name="when" value="Сегодня" checked><span>Сегодня</span></label>
           <label><input type="radio" name="when" value="Завтра"><span>Завтра</span></label>
@@ -570,7 +599,7 @@
     <svg class="done-check" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" pathLength="1"/><path d="M36 62l16 16 32-34" pathLength="1"/></svg>
     <h3 id="done-title">Заявка принята!</h3>
     <p id="done-text">Михаил перезвонит в течение 10 минут.</p>
-    <div class="tg-card" aria-label="Пример уведомления в Telegram">
+    <div class="tg-card" role="group" aria-label="Пример уведомления в Telegram">
       <div class="tg-head"><span class="tg-ava">С</span><div><b>Строчка · Заявки</b><small id="tg-status">бот</small></div><svg class="tg-logo"><use href="#i-tg"/></svg></div>
       <div class="tg-chat" id="tg-chat"></div>
     </div>
@@ -587,5 +616,6 @@
 <script src="machine.js" defer></script>
 <script src="diagnose.js" defer></script>
 <script src="order.js" defer></script>
+<script src="compare.js" defer></script>
 </body>
 </html>
